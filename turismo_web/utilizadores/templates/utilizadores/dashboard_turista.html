@@ -1,0 +1,65 @@
+{% extends "utilizadores/base.html" %}
+
+{% block title %}Dashboard Turista — SITI{% endblock %}
+
+{% block content %}
+<div class="row">
+
+    <div class="col-12 mb-4">
+        <h4>Olá, {{ user.username }}! 👋</h4>
+        <p class="text-muted">Bem-vindo ao SITI — Descobre Moçambique</p>
+    </div>
+
+    <!-- Acção principal -->
+    <div class="col-12 mb-4">
+        <div class="card shadow-sm p-4 bg-dark text-white">
+            <h5>🌍 Explora os Destinos de Moçambique</h5>
+            <p class="mb-3">Praias, parques, cultura, hotéis e muito mais.</p>
+            <a href="{% url 'lista_destinos' %}" class="btn btn-light">
+                Ver Todos os Destinos
+            </a>
+        </div>
+    </div>
+
+    <!-- Destinos recentes -->
+    <div class="col-12">
+        <h6 class="mb-3">📌 Destinos Recentes</h6>
+
+        {% if destinos_recentes %}
+            <div class="row">
+                {% for destino in destinos_recentes %}
+                    <div class="col-md-4 mb-3">
+                        <div class="card shadow-sm h-100">
+
+                            {% if destino.foto %}
+                                <img src="{{ destino.foto.url }}" class="card-img-top"
+                                     style="height: 160px; object-fit: cover;">
+                            {% else %}
+                                <div class="bg-light text-center py-4 text-muted">
+                                    📷 Sem foto
+                                </div>
+                            {% endif %}
+
+                            <div class="card-body">
+                                <span class="badge bg-dark mb-1">
+                                    {{ destino.get_categoria_display }}
+                                </span>
+                                <h6 class="card-title">{{ destino.nome }}</h6>
+                                <p class="text-muted small">📌 {{ destino.localizacao }}</p>
+                            </div>
+
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+
+        {% else %}
+            <div class="card p-4 text-center text-muted">
+                <p>Ainda não há destinos publicados.</p>
+            </div>
+        {% endif %}
+
+    </div>
+
+</div>
+{% endblock %}

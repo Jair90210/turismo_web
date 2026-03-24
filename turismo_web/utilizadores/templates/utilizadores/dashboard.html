@@ -1,0 +1,112 @@
+{% extends "utilizadores/base.html" %}
+{% block title %}Dashboard — SITI{% endblock %}
+
+{% block extra_head %}
+<!-- Tailwind CSS via CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- Fraunces e DM Sans do Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  @layer base {
+    :root {
+      --terra: #c1440e;
+      --ocre: #b3561e;
+      --escuro: #241f1a;
+      --pedra: #8b7f76;
+      --creme: #faf7f2;
+      --verde: #3a5a35;
+      --dourado: #f5b342;
+    }
+    body {
+      font-family: 'DM Sans', sans-serif;
+    }
+    .font-fraunces {
+      font-family: 'Fraunces', serif;
+    }
+  }
+  /* Gradientes personalizados */
+  .bg-siti-gradient {
+    background: 
+      radial-gradient(ellipse at 10% 20%, rgba(193,68,14,0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 90% 80%, rgba(58,90,53,0.08) 0%, transparent 50%),
+      #faf7f2;
+  }
+  .bg-header-gradient {
+    background: linear-gradient(135deg, #241f1a 0%, #3a2818 100%);
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Página com gradientes de fundo -->
+<div class="min-h-[calc(100vh-60px)] bg-siti-gradient py-10">
+<div class="container mx-auto px-4 max-w-2xl">
+
+    <!-- Card principal -->
+    <div class="bg-white border border-[rgba(193,68,14,0.12)] rounded-2xl overflow-hidden shadow-[0_2px_20px_rgba(30,26,20,0.08)]">
+        
+        <!-- Header com montanhas SVG -->
+        <div class="bg-header-gradient p-6 md:p-8 relative overflow-hidden">
+            <!-- Montanha decorativa no canto -->
+            <svg class="absolute right-6 bottom-0 opacity-12" width="120" height="70" viewBox="0 0 120 70">
+                <polygon points="30,70 60,10 90,70" fill="white"/>
+                <polygon points="60,70 85,25 110,70" fill="white" opacity="0.6"/>
+                <polygon points="0,70 22,35 44,70"  fill="white" opacity="0.4"/>
+            </svg>
+            
+            <!-- Linha gradiente no fundo -->
+            <div class="absolute bottom-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#c1440e] via-[#b3561e] via-[#f5b342] to-[#3a5a35]"></div>
+            
+            <h4 class="font-fraunces text-2xl md:text-3xl font-bold text-white mb-1 relative z-10">Olá, {{ user.username }} 👋</h4>
+            <p class="text-sm text-white/50 tracking-wide relative z-10">SITI MOÇAMBIQUE · PAINEL DE CONTROLO</p>
+        </div>
+
+        <!-- Body -->
+        <div class="p-6 md:p-8">
+
+            <!-- Tipo de conta e badge -->
+            <div class="flex items-center gap-3 mb-4">
+                <span class="text-sm text-[#8b7f76]">Tipo de conta</span>
+                <span class="inline-block text-xs font-medium px-4 py-1.5 rounded-full bg-[rgba(193,68,14,0.12)] border border-[rgba(193,68,14,0.28)] text-[#c1440e] tracking-wider uppercase">
+                    {{ user.perfil.get_tipo_display }}
+                </span>
+            </div>
+
+            <!-- Divisor decorativo -->
+            <hr class="border-0 h-px bg-gradient-to-r from-[#c1440e] via-[rgba(193,68,14,0.1)] to-transparent my-6">
+
+            {% if user.perfil.tipo == 'operador' %}
+                <!-- Texto para operador -->
+                <p class="text-base text-[#8b7f76] leading-relaxed mb-8">
+                    Gere e publica os teus destinos turísticos — partilha o melhor de Moçambique com viajantes de todo o mundo.
+                </p>
+
+                <!-- GRID de ações rápidas - 2 colunas -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <a href="{% url 'criar_destino' %}" class="block p-5 rounded-xl border-2 border-[rgba(193,68,14,0.12)] bg-[#faf7f2] hover:border-[#c1440e] hover:-translate-y-1 hover:shadow-lg hover:shadow-[rgba(193,68,14,0.15)] transition-all duration-200 no-underline">
+                        <span class="text-3xl block mb-3">📍</span>
+                        <p class="font-fraunces text-lg font-bold text-[#241f1a] mb-1">Novo Destino</p>
+                        <p class="text-sm text-[#8b7f76]">Publicar um destino turístico</p>
+                    </a>
+                    <a href="{% url 'meus_destinos' %}" class="block p-5 rounded-xl border-2 border-[rgba(193,68,14,0.12)] bg-[#faf7f2] hover:border-[#c1440e] hover:-translate-y-1 hover:shadow-lg hover:shadow-[rgba(193,68,14,0.15)] transition-all duration-200 no-underline">
+                        <span class="text-3xl block mb-3">📋</span>
+                        <p class="font-fraunces text-lg font-bold text-[#241f1a] mb-1">Os Meus Destinos</p>
+                        <p class="text-sm text-[#8b7f76]">Ver e gerir publicações</p>
+                    </a>
+                </div>
+            {% else %}
+                <!-- Conteúdo para outros tipos de utilizador -->
+                <p class="text-base text-[#8b7f76] leading-relaxed mb-8">
+                    Explora os destinos turísticos de Moçambique e planeia a tua próxima aventura.
+                </p>
+                <a href="{% url 'destinos' %}" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg font-medium bg-gradient-to-r from-[#c1440e] to-[#b3561e] text-white shadow-lg shadow-[rgba(193,68,14,0.35)] hover:shadow-xl hover:shadow-[rgba(193,68,14,0.5)] hover:-translate-y-0.5 transition-all duration-200 no-underline">
+                    🌍 Explorar Destinos
+                </a>
+            {% endif %}
+
+        </div>
+    </div>
+
+</div>
+</div>
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends "utilizadores/base.html" %}
+
+{% block title %}Destinos — SITI{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12 mb-4">
+        <h4>🌍 Destinos Turísticos de Moçambique</h4>
+        <p class="text-muted">{{ destinos.count }} destino(s) disponível(is)</p>
+    </div>
+
+    {% if destinos %}
+        {% for destino in destinos %}
+            <div class="col-md-4 mb-4">
+                <div class="card shadow-sm h-100">
+
+                    {% if destino.foto %}
+                        <img src="{{ destino.foto.url }}" class="card-img-top"
+                             style="height: 200px; object-fit: cover;">
+                    {% else %}
+                        <div class="bg-light text-center py-5 text-muted">
+                            📷 Sem foto
+                        </div>
+                    {% endif %}
+
+                    <div class="card-body">
+                        <span class="badge bg-dark mb-2">
+                            {{ destino.get_categoria_display }}
+                        </span>
+                        <h5 class="card-title">{{ destino.nome }}</h5>
+                        <p class="text-muted small">📌 {{ destino.localizacao }}</p>
+                        <p class="card-text">{{ destino.descricao|truncatechars:120 }}</p>
+                    </div>
+
+                    <div class="card-footer bg-white text-muted small">
+                        <div class="card-footer bg-white">
+    <a href="{% url 'detalhe_destino' destino.id %}" class="btn btn-sm btn-dark">
+        Ver Detalhes
+    </a>
+</div>
+                        Publicado por: {{ destino.operador.username }}
+                    </div>
+
+                </div>
+            </div>
+        {% endfor %}
+
+    {% else %}
+        <div class="col-12">
+            <div class="card p-5 text-center text-muted">
+                <p>Ainda não há destinos publicados.</p>
+            </div>
+        </div>
+    {% endif %}
+
+</div>
+{% endblock %}

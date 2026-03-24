@@ -1,0 +1,385 @@
+{% extends "utilizadores/base.html" %}
+{% block title %}Registar — SITI Moçambique{% endblock %}
+{% block navbar %}{% endblock %}
+
+{% block extra_head %}
+<!-- Tailwind CSS via CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- Fraunces e DM Sans do Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  @layer base {
+    :root {
+      --terra: #c1440e;
+      --ocre: #b3561e;
+      --escuro: #241f1a;
+      --pedra: #8b7f76;
+      --creme: #faf7f2;
+      --verde: #3a5a35;
+      --dourado: #f5b342;
+    }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      overflow: hidden; /* Evita scroll no body */
+      height: 100vh;
+    }
+    .font-fraunces {
+      font-family: 'Fraunces', serif;
+    }
+  }
+  /* Mantendo o grid - altura total da viewport */
+  .moz-page {
+    height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    overflow: hidden; /* Evita scroll na página */
+  }
+  
+  @media (max-width: 768px) {
+    .moz-page { 
+      grid-template-columns: 1fr;
+      overflow-y: auto; /* Permite scroll apenas em mobile */
+    }
+    body { overflow-y: auto; }
+  }
+</style>
+{% endblock %}
+
+{% block full_content %}
+<div class="moz-page">
+
+  <!-- ══ PAINEL ARTE — pôr do sol diferente ══ (altura total) -->
+  <div class="relative overflow-hidden bg-[#1a2840] flex flex-col justify-end p-6 md:p-10 h-full">
+    <svg class="absolute inset-0 w-full h-full" viewBox="0 0 600 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <!-- Céu pôr do sol -->
+        <linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%"   stop-color="#2a4a7a"/>
+          <stop offset="25%"  stop-color="#4a78b0"/>
+          <stop offset="55%"  stop-color="#78aad0"/>
+          <stop offset="80%"  stop-color="#b0cce0"/>
+          <stop offset="100%" stop-color="#c8e0f0"/>
+        </linearGradient>
+        <linearGradient id="ground2" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%"   stop-color="#b84010"/>
+          <stop offset="100%" stop-color="#7a2808"/>
+        </linearGradient>
+        <linearGradient id="peak2" x1="0.2" y1="0" x2="0.8" y2="1">
+          <stop offset="0%"   stop-color="#d8d0c0"/>
+          <stop offset="35%"  stop-color="#a8a098"/>
+          <stop offset="100%" stop-color="#5a5248"/>
+        </linearGradient>
+        <linearGradient id="peak3" x1="0.1" y1="0" x2="0.9" y2="1">
+          <stop offset="0%"   stop-color="#c8c0b0"/>
+          <stop offset="100%" stop-color="#504840"/>
+        </linearGradient>
+        <linearGradient id="thatch2" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%"   stop-color="#e0c060"/>
+          <stop offset="100%" stop-color="#a88030"/>
+        </linearGradient>
+        <linearGradient id="adobe2" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%"   stop-color="#b05828"/>
+          <stop offset="100%" stop-color="#783010"/>
+        </linearGradient>
+        <filter id="sb2"><feGaussianBlur stdDeviation="1.5"/></filter>
+        <filter id="sb3"><feGaussianBlur stdDeviation="3"/></filter>
+      </defs>
+
+      <!-- CÉU -->
+      <rect width="600" height="900" fill="url(#sky2)"/>
+
+      <!-- Sol (mais baixo, pôr do sol) -->
+      <circle cx="480" cy="340" r="42" fill="#fff8d0" opacity="0.92"/>
+      <circle cx="480" cy="340" r="36" fill="#fff0a0" opacity="0.95"/>
+      <circle cx="480" cy="340" r="28" fill="#ffe060"/>
+      <!-- Halo solar -->
+      <circle cx="480" cy="340" r="55" fill="none" stroke="#ffe080" stroke-width="8" opacity="0.30"/>
+      <circle cx="480" cy="340" r="70" fill="none" stroke="#ffd060" stroke-width="5" opacity="0.18"/>
+
+      <!-- Nuvens dramáticas - composição espelhada -->
+      <!-- Nuvem grande esquerda alta -->
+      <g opacity="0.92">
+        <ellipse cx="160" cy="220" rx="150" ry="50" fill="#b0c8dc" filter="url(#sb2)"/>
+        <ellipse cx="145" cy="183" rx="118" ry="75" fill="#e0ecf8"/>
+        <ellipse cx="175" cy="168" rx="100" ry="82" fill="#eef4fc"/>
+        <ellipse cx="148" cy="155" rx="85"  ry="70" fill="#f5f8fc"/>
+        <ellipse cx="165" cy="130" rx="70"  ry="65" fill="#fff"/>
+        <ellipse cx="140" cy="115" rx="58"  ry="56" fill="#fff"/>
+        <ellipse cx="168" cy="98"  rx="48"  ry="46" fill="#fafcff"/>
+        <ellipse cx="148" cy="82"  rx="38"  ry="38" fill="#fff"/>
+        <!-- Bordo dourado (sol atrás) -->
+        <ellipse cx="160" cy="220" rx="135" ry="25" fill="#88a8c0" opacity="0.45" filter="url(#sb2)"/>
+      </g>
+
+      <!-- Nuvem direita atrás do sol -->
+      <g opacity="0.75">
+        <ellipse cx="490" cy="260" rx="90" ry="38" fill="#c0d0dc" filter="url(#sb2)"/>
+        <ellipse cx="480" cy="232" rx="72" ry="55" fill="#d8e8f0"/>
+        <ellipse cx="500" cy="218" rx="62" ry="50" fill="#e8f2f8"/>
+        <ellipse cx="483" cy="202" rx="50" ry="44" fill="#f0f8fc"/>
+        <ellipse cx="495" cy="186" rx="40" ry="38" fill="#f8fbff"/>
+      </g>
+
+      <!-- Nuvem fundo direita -->
+      <g opacity="0.55">
+        <ellipse cx="560" cy="290" rx="60" ry="28" fill="#b8ccd8"/>
+        <ellipse cx="552" cy="268" rx="48" ry="38" fill="#d8e8f0"/>
+        <ellipse cx="568" cy="255" rx="40" ry="32" fill="#e8f2f8"/>
+      </g>
+
+      <!-- ══ DOIS PICOS — composição à direita ══ -->
+      <!-- Monte de fundo (menor/mais afastado) -->
+      <polygon points="320,535 390,250 460,535" fill="url(#peak3)" opacity="0.75"/>
+      <polygon points="390,250 440,430 460,535" fill="#3a3028" opacity="0.40"/>
+
+      <!-- Monte principal (maior, à frente) -->
+      <polygon points="350,545 455,120 560,545" fill="url(#peak2)"/>
+      <!-- Sombra lateral -->
+      <polygon points="455,120 520,380 560,545" fill="#3a3028" opacity="0.50"/>
+      <!-- Fissuras -->
+      <line x1="455" y1="120" x2="435" y2="340" stroke="#8a8070" stroke-width="1.5" opacity="0.45"/>
+      <line x1="455" y1="120" x2="472" y2="300" stroke="#6a6058" stroke-width="1" opacity="0.38"/>
+      <line x1="420" y1="400" x2="432" y2="300" stroke="#9a9080" stroke-width="1" opacity="0.30"/>
+      <!-- Topo branco luminoso -->
+      <polygon points="453,123 460,123 464,148 448,148" fill="#f8f4ee" opacity="0.75"/>
+      <!-- Reflexo solar no granito -->
+      <ellipse cx="408" cy="320" rx="18" ry="35" fill="#e0d8c8" opacity="0.35" transform="rotate(-15, 408, 320)"/>
+
+      <!-- ══ VEGETAÇÃO / FLORESTA FUNDO ══ -->
+      <!-- Camada de floresta atrás da montanha esquerda -->
+      <ellipse cx="50"  cy="512" rx="65"  ry="28" fill="#2a5820" opacity="0.80"/>
+      <ellipse cx="108" cy="506" rx="55"  ry="25" fill="#3a6828" opacity="0.82"/>
+      <ellipse cx="165" cy="510" rx="50"  ry="23" fill="#2a5820" opacity="0.78"/>
+      <ellipse cx="218" cy="505" rx="45"  ry="22" fill="#4a7830" opacity="0.75"/>
+      <ellipse cx="270" cy="508" rx="40"  ry="20" fill="#2a5820" opacity="0.72"/>
+      <!-- Fundo direita -->
+      <ellipse cx="510" cy="532" rx="38"  ry="18" fill="#2a5820" opacity="0.68"/>
+      <ellipse cx="560" cy="528" rx="35"  ry="16" fill="#3a6828" opacity="0.65"/>
+
+      <!-- ══ TERRA VERMELHA ══ -->
+      <path d="M 0,525 Q 100,510 200,518 Q 300,528 400,514 Q 480,505 600,520 L 600,900 L 0,900 Z" fill="#3a7030"/>
+      <path d="M 0,572 Q 90,558 190,565 Q 290,575 390,558 Q 490,545 600,560 L 600,900 L 0,900 Z" fill="url(#ground2)"/>
+      <path d="M 0,605 Q 160,592 300,598 Q 440,606 600,592 L 600,900 L 0,900 Z" fill="#903208" opacity="0.55"/>
+
+      <!-- Erva baixa -->
+      <ellipse cx="40"  cy="572" rx="40" ry="13" fill="#4a8030" opacity="0.82"/>
+      <ellipse cx="115" cy="567" rx="35" ry="11" fill="#5a9038" opacity="0.78"/>
+      <ellipse cx="190" cy="573" rx="28" ry="10" fill="#4a8030" opacity="0.74"/>
+      <ellipse cx="260" cy="560" rx="32" ry="10" fill="#3a7028" opacity="0.78"/>
+
+      <!-- ══ PALMEIRAS — mais densas ══ -->
+      <!-- Palmeira 1 -->
+      <g transform="translate(60, 340)">
+        <line x1="0" y1="0" x2="3" y2="230" stroke="#c89848" stroke-width="5" stroke-linecap="round"/>
+        <path d="M 1 8 Q -48 -18 -76 -58" stroke="#4a8a30" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M 1 8 Q -36 -40 -48 -78" stroke="#5a9a38" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <path d="M 1 8 Q -10 -58 -6 -92" stroke="#4a8a30" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M 1 8 Q 22 -62 32 -98" stroke="#5a9a38" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M 1 8 Q 48 -44 74 -68" stroke="#4a8a30" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <path d="M 1 8 Q 52 -22 88 -38" stroke="#5a9a38" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <ellipse cx="4" cy="30" rx="8" ry="12" fill="#c0a028" opacity="0.82"/>
+        <ellipse cx="-4" cy="46" rx="7" ry="10" fill="#d0b030" opacity="0.75"/>
+        <ellipse cx="11" cy="52" rx="6" ry="9" fill="#c0a028" opacity="0.70"/>
+      </g>
+
+      <!-- Palmeira 2 -->
+      <g transform="translate(135, 358)">
+        <path d="M 0,0 Q 4,75 7,225" stroke="#d0a048" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="M 1 8 Q -42 -16 -66 -52" stroke="#3a7a28" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <path d="M 1 8 Q -28 -38 -38 -74" stroke="#4a8a30" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M 1 8 Q 0 -52 4 -84" stroke="#3a7a28" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M 1 8 Q 32 -40 52 -70" stroke="#4a8a30" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M 1 8 Q 50 -20 78 -34" stroke="#3a7a28" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <ellipse cx="3" cy="28" rx="7" ry="11" fill="#b89030" opacity="0.78"/>
+        <ellipse cx="-5" cy="42" rx="6" ry="9" fill="#c89838" opacity="0.72"/>
+      </g>
+
+      <!-- Palmeira 3 fina -->
+      <g transform="translate(205, 375)" opacity="0.80">
+        <line x1="0" y1="0" x2="2" y2="185" stroke="#b89040" stroke-width="4" stroke-linecap="round"/>
+        <path d="M 1 6 Q -35 -12 -55 -44" stroke="#3a7028" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M 1 6 Q -20 -32 -26 -62" stroke="#4a8030" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M 1 6 Q 4 -44 6 -72" stroke="#3a7028" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M 1 6 Q 26 -28 42 -54" stroke="#4a8030" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M 1 6 Q 40 -10 58 -22" stroke="#3a7028" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <ellipse cx="2" cy="22" rx="5" ry="8" fill="#a08028" opacity="0.70"/>
+      </g>
+
+      <!-- Palmeira 4 -->
+      <g transform="translate(278, 362)">
+        <path d="M 0,0 Q -4,70 -6,200" stroke="#c89848" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="M -1 7 Q -46 -14 -72 -48" stroke="#4a8a30" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <path d="M -1 7 Q -32 -36 -42 -70" stroke="#5a9a38" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M -1 7 Q -2 -52 0 -85" stroke="#4a8a30" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M -1 7 Q 28 -40 48 -72" stroke="#5a9a38" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M -1 7 Q 50 -20 76 -34" stroke="#4a8a30" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <ellipse cx="-1" cy="28" rx="7" ry="11" fill="#c09830" opacity="0.80"/>
+        <ellipse cx="-8" cy="42" rx="6" ry="9" fill="#d0a838" opacity="0.72"/>
+      </g>
+
+      <!-- Palmeira 5 espaçada -->
+      <g transform="translate(320, 378)" opacity="0.72">
+        <line x1="0" y1="0" x2="1" y2="178" stroke="#c09040" stroke-width="4" stroke-linecap="round"/>
+        <path d="M 1 6 Q -32 -10 -50 -40" stroke="#3a7028" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M 1 6 Q -18 -30 -22 -58" stroke="#4a8030" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M 1 6 Q 4 -40 5 -66" stroke="#3a7028" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M 1 6 Q 22 -26 36 -50" stroke="#4a8030" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <ellipse cx="2" cy="20" rx="5" ry="8" fill="#a08028" opacity="0.68"/>
+      </g>
+
+      <!-- ══ CABANA ESQUERDA ══ -->
+      <g transform="translate(28, 500)">
+        <ellipse cx="115" cy="198" rx="112" ry="16" fill="#5a2008" opacity="0.28" filter="url(#sb2)"/>
+        <rect x="18" y="98" width="195" height="100" fill="url(#adobe2)" rx="3"/>
+        <rect x="35" y="116" width="32" height="26" fill="#4a1c0a" rx="2"/>
+        <rect x="37" y="118" width="28" height="22" fill="#321008" rx="1" opacity="0.8"/>
+        <rect x="92" y="126" width="40" height="72" fill="#3a1808" rx="2"/>
+        <rect x="94" y="128" width="36" height="68" fill="#281008" rx="2" opacity="0.7"/>
+        <rect x="155" y="116" width="32" height="26" fill="#4a1c0a" rx="2"/>
+        <rect x="157" y="118" width="28" height="22" fill="#321008" rx="1" opacity="0.8"/>
+        <polygon points="-12,103 112,52 238,103" fill="url(#thatch2)"/>
+        <polygon points="-12,103 112,52 238,103 224,110 112,60 0,110" fill="#7a5818" opacity="0.42"/>
+        <g stroke="#907020" stroke-width="1" opacity="0.45">
+          <line x1="20" y1="100" x2="112" y2="58"/>
+          <line x1="50" y1="100" x2="112" y2="59"/>
+          <line x1="80" y1="100" x2="112" y2="60"/>
+          <line x1="110" y1="99" x2="112" y2="60"/>
+          <line x1="140" y1="99" x2="112" y2="60"/>
+          <line x1="170" y1="100" x2="112" y2="59"/>
+          <line x1="200" y1="100" x2="112" y2="57"/>
+          <line x1="225" y1="102" x2="112" y2="56"/>
+        </g>
+        <rect x="16" y="98" width="7" height="100" fill="#6a2810" rx="2"/>
+        <rect x="210" y="98" width="7" height="100" fill="#6a2810" rx="2"/>
+      </g>
+
+      <!-- ══ CABANA PEQUENA direita ══ -->
+      <g transform="translate(175, 558)">
+        <rect x="0" y="28" width="72" height="50" fill="#983818" rx="2"/>
+        <rect x="25" y="38" width="20" height="40" fill="#5a2008" rx="2"/>
+        <polygon points="-6,32 36,4 78,32" fill="#d8a840"/>
+        <polygon points="-6,32 36,4 78,32 70,36 36,10 2,36" fill="#987018" opacity="0.38"/>
+        <g stroke="#806010" stroke-width="0.8" opacity="0.45">
+          <line x1="4" y1="30" x2="36" y2="6"/>
+          <line x1="18" y1="30" x2="36" y2="6"/>
+          <line x1="52" y1="30" x2="36" y2="6"/>
+          <line x1="66" y1="30" x2="36" y2="6"/>
+        </g>
+      </g>
+
+      <!-- ══ CAMINHO DE TERRA ══ -->
+      <path d="M 160,900 Q 185,760 195,650 Q 200,605 205,572" stroke="#983208" stroke-width="20" fill="none" stroke-linecap="round" opacity="0.65"/>
+      <path d="M 160,900 Q 185,760 195,650 Q 200,605 205,572" stroke="#b04020" stroke-width="12" fill="none" stroke-linecap="round" opacity="0.45"/>
+
+      <!-- ══ PÁSSAROS ══ -->
+      <path d="M 80,180 Q 88,174 96,180"  stroke="#2a3850" stroke-width="1.5" fill="none"/>
+      <path d="M 110,165 Q 117,159 124,165" stroke="#2a3850" stroke-width="1.5" fill="none"/>
+      <path d="M 55,195 Q 61,190 67,195"  stroke="#2a3850" stroke-width="1.2" fill="none"/>
+    </svg>
+
+    <!-- Overlay gradiente -->
+    <div class="absolute inset-0 bg-gradient-to-t from-[rgba(12,25,12,0.92)] via-[rgba(12,25,12,0.42)] to-transparent z-[2]"></div>
+
+    <!-- Conteúdo do painel esquerdo - compactado -->
+    <div class="relative z-10 text-white">
+      <p class="text-[0.65rem] tracking-[0.20em] uppercase text-[rgba(232,190,80,0.92)] mb-2 flex items-center gap-2 before:content-[''] before:block before:w-[25px] before:h-[1.5px] before:bg-[rgba(232,190,80,0.7)]">
+        Junta-te à comunidade
+      </p>
+      <h1 class="font-fraunces text-[clamp(1.8rem,3vw,2.5rem)] font-bold text-[#f5f0e8] leading-[1.1] mb-2">
+        A tua <em class="not-italic text-[#e8b440]">jornada</em><br>
+        começa aqui
+      </h1>
+      <p class="text-xs text-[rgba(245,240,232,0.58)] leading-relaxed max-w-[320px] mb-3">
+        Cria a tua conta e começa a descobrir as maravilhas de Moçambique — das ilhas de coral às aldeias do interior.
+      </p>
+      <div class="flex gap-1.5 flex-wrap">
+        <span class="text-[0.65rem] px-2 py-1 rounded-full bg-[rgba(232,180,64,0.14)] border border-[rgba(232,180,64,0.35)] text-[rgba(245,220,150,0.85)] tracking-wide">🌊 Oceano Índico</span>
+        <span class="text-[0.65rem] px-2 py-1 rounded-full bg-[rgba(232,180,64,0.14)] border border-[rgba(232,180,64,0.35)] text-[rgba(245,220,150,0.85)] tracking-wide">🛖 Aldeias</span>
+        <span class="text-[0.65rem] px-2 py-1 rounded-full bg-[rgba(232,180,64,0.14)] border border-[rgba(232,180,64,0.35)] text-[rgba(245,220,150,0.85)] tracking-wide">🌿 Natureza</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ PAINEL DIREITO - FORMULÁRIO ══ (compactado para caber sem scroll) -->
+  <div class="bg-[#faf7f0] flex items-center justify-center p-4 md:p-6 relative overflow-hidden before:content-[''] before:absolute before:top-0 before:left-0 before:right-0 before:h-1 before:bg-gradient-to-r before:from-[#3a7a35] before:via-[#e8b440] before:via-[#d4822a] before:to-[#c1440e] after:content-[''] after:absolute after:top-[-80px] after:right-[-80px] after:w-[280px] after:h-[280px] after:rounded-full after:bg-[radial-gradient(circle,rgba(58,122,53,0.08)_0%,transparent_70%)] after:pointer-events-none h-full">
+    
+    <div class="w-full max-w-[340px] relative z-10">
+      
+      <!-- Brand - mais compacto -->
+      <div class="flex items-center gap-2 mb-4">
+        <div class="w-9 h-9 bg-gradient-to-r from-[#3a7a35] to-[#e8b440] rounded-lg flex items-center justify-center text-base shadow-lg shadow-[rgba(58,122,53,0.4)]">
+          🌿
+        </div>
+        <div>
+          <div class="font-fraunces text-xl font-bold text-[#1e1a14] leading-tight">SITI</div>
+          <div class="text-[0.6rem] text-[rgba(30,26,20,0.45)] tracking-[0.12em] uppercase">Moçambique</div>
+        </div>
+      </div>
+
+      <!-- Título - mais compacto -->
+      <h2 class="font-fraunces text-xl md:text-2xl font-bold text-[#1e1a14] mb-0.5">Criar conta</h2>
+      <p class="text-xs text-[#8a7f72] mb-3">Preenche os dados para te registares</p>
+      
+      <!-- Divisor -->
+      <div class="w-8 h-[2px] bg-gradient-to-r from-[#3a7a35] to-[#e8b440] rounded-full mb-3"></div>
+
+      <!-- Formulário - campos mais compactos -->
+      <form method="post">
+        {% csrf_token %}
+
+        {% for field in form %}
+          <div class="mb-2.5">
+            <label class="block text-[0.65rem] font-medium text-[#5a5248] tracking-wider uppercase mb-1">{{ field.label }}</label>
+            
+            {% if field.field.widget.input_type == 'textarea' %}
+              <textarea name="{{ field.name }}" 
+                        id="{{ field.id_for_label }}"
+                        rows="3"
+                        class="w-full bg-white border border-[#ddd5c8] rounded-lg px-3 py-2 text-sm text-[#1e1a14] placeholder-[#b0a898] focus:border-[#3a7a35] focus:ring-2 focus:ring-[rgba(58,122,53,0.12)] outline-none transition-all">{{ field.value|default:'' }}</textarea>
+            {% elif field.field.widget.input_type == 'select' %}
+              <select name="{{ field.name }}" 
+                      id="{{ field.id_for_label }}"
+                      class="w-full bg-white border border-[#ddd5c8] rounded-lg px-3 py-2 text-sm text-[#1e1a14] focus:border-[#3a7a35] focus:ring-2 focus:ring-[rgba(58,122,53,0.12)] outline-none transition-all">
+                {% for value, text in field.field.choices %}
+                  <option value="{{ value }}" {% if field.value == value %}selected{% endif %}>{{ text }}</option>
+                {% endfor %}
+              </select>
+            {% else %}
+              <input type="{{ field.field.widget.input_type|default:'text' }}" 
+                     name="{{ field.name }}" 
+                     id="{{ field.id_for_label }}"
+                     value="{{ field.value|default:'' }}"
+                     placeholder="{{ field.field.widget.attrs.placeholder|default:'' }}"
+                     class="w-full bg-white border border-[#ddd5c8] rounded-lg px-3 py-2 text-sm text-[#1e1a14] placeholder-[#b0a898] focus:border-[#3a7a35] focus:ring-2 focus:ring-[rgba(58,122,53,0.12)] outline-none transition-all">
+            {% endif %}
+            
+            <!-- Erros -->
+            {% if field.errors %}
+              <div class="text-xs text-[#c1440e] mt-0.5">{{ field.errors.0 }}</div>
+            {% endif %}
+            
+            <!-- Texto de ajuda -->
+            {% if field.help_text %}
+              <ul class="mt-0.5 text-[0.6rem] text-[#a09888] list-none p-0">
+                <li>{{ field.help_text }}</li>
+              </ul>
+            {% endif %}
+          </div>
+        {% endfor %}
+
+        <!-- Botão Submit - mais compacto -->
+        <button type="submit" class="w-full py-2.5 rounded-lg text-sm font-medium bg-gradient-to-r from-[#3a7a35] to-[#d4822a] text-white shadow-md shadow-[rgba(58,122,53,0.45)] hover:shadow-lg hover:shadow-[rgba(58,122,53,0.6)] hover:-translate-y-0.5 transition-all duration-200 mt-1">
+          Criar conta
+        </button>
+      </form>
+
+      <!-- Link de login - mais compacto -->
+      <p class="text-center mt-3 text-xs text-[#8a7f72]">
+        Já tens conta? <a href="{% url 'login' %}" class="text-[#c1440e] font-medium hover:text-[#d4822a] hover:underline no-underline">Fazer login</a>
+      </p>
+
+    </div>
+  </div>
+
+</div>
+{% endblock %}

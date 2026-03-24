@@ -1,0 +1,133 @@
+{% extends "utilizadores/base.html" %}
+{% block title %}Os Meus Destinos — SITI{% endblock %}
+
+{% block extra_head %}
+<!-- Tailwind CSS via CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- Fraunces e DM Sans do Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  @layer base {
+    :root {
+      --terra: #c1440e;
+      --ocre: #b3561e;
+      --escuro: #241f1a;
+      --pedra: #8b7f76;
+      --creme: #faf7f2;
+      --verde: #3a5a35;
+    }
+    body {
+      font-family: 'DM Sans', sans-serif;
+    }
+    .font-fraunces {
+      font-family: 'Fraunces', serif;
+    }
+  }
+  /* Gradientes personalizados que não são possíveis com Tailwind diretamente */
+  .bg-siti-gradient {
+    background: 
+      radial-gradient(ellipse at 10% 20%, rgba(193,68,14,0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 90% 80%, rgba(58,90,53,0.07) 0%, transparent 50%),
+      #faf7f2;
+  }
+  .bg-no-foto-gradient {
+    background: linear-gradient(135deg, #241f1a 0%, #3a2818 100%);
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Página com gradientes de fundo -->
+<div class="min-h-[calc(100vh-60px)] bg-siti-gradient py-10">
+<div class="container mx-auto px-4 max-w-6xl">
+
+    <!-- Cabeçalho com linha decorativa -->
+    <div class="flex items-center justify-between mb-8 pb-4 border-b-2 border-[rgba(193,68,14,0.12)] relative after:content-[''] after:absolute after:bottom-[-2px] after:left-0 after:w-[60px] after:h-[2px] after:bg-[#c1440e]">
+        <div>
+            <span class="block text-xs font-normal text-[#8b7f76] tracking-[0.10em] uppercase mb-1 font-sans">
+                Operador · SITI Moçambique
+            </span>
+            <h1 class="font-fraunces text-2xl md:text-3xl font-bold text-[#241f1a]">
+                Os Meus Destinos
+            </h1>
+        </div>
+        <a href="{% url 'criar_destino' %}" 
+           class="inline-flex items-center gap-2 px-5 py-3 rounded-lg font-medium bg-gradient-to-r from-[#c1440e] to-[#b3561e] text-white shadow-lg shadow-[rgba(193,68,14,0.35)] hover:shadow-xl hover:shadow-[rgba(193,68,14,0.5)] hover:-translate-y-0.5 transition-all duration-200 no-underline">
+            <span class="text-lg">+</span> Publicar Novo
+        </a>
+    </div>
+
+    {% if destinos %}
+        <!-- GRID: 1 coluna mobile, 2 colunas tablet, 3 colunas desktop -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 auto-rows-fr">
+            {% for destino in destinos %}
+                <!-- Card -->
+                <div class="bg-white border border-[rgba(193,68,14,0.1)] rounded-2xl overflow-hidden shadow-[0_2px_16px_rgba(30,26,20,0.07)] hover:shadow-[0_8px_30px_rgba(30,26,20,0.13)] hover:-translate-y-1 hover:border-[rgba(193,68,14,0.28)] transition-all duration-200 flex flex-col h-full">
+                    
+                    <!-- Imagem ou Placeholder -->
+                    {% if destino.foto %}
+                        <img src="{{ destino.foto.url }}" class="w-full h-[185px] object-cover" alt="{{ destino.nome }}">
+                    {% else %}
+                        <div class="h-[185px] bg-no-foto-gradient flex flex-col items-center justify-center relative overflow-hidden">
+                            <!-- SVG Montanha -->
+                            <svg width="200" height="100" viewBox="0 0 200 100" class="absolute bottom-0 opacity-20">
+                                <polygon points="40,100 80,20 120,100" fill="white"/>
+                                <polygon points="90,100 120,45 150,100" fill="white" opacity="0.6"/>
+                                <polygon points="120,100 145,60 170,100" fill="white" opacity="0.4"/>
+                            </svg>
+                            <span class="text-4xl mb-2 opacity-60 relative z-10">📷</span>
+                            <span class="text-xs text-white/45 tracking-[0.10em] uppercase relative z-10">Sem fotografia</span>
+                        </div>
+                    {% endif %}
+
+                    <!-- Corpo do Card -->
+                    <div class="p-5 flex-1">
+                        <span class="inline-block text-xs font-medium px-3 py-1 rounded-full bg-[rgba(193,68,14,0.1)] border border-[rgba(193,68,14,0.22)] text-[#c1440e] tracking-[0.06em] uppercase mb-3">
+                            {{ destino.get_categoria_display }}
+                        </span>
+                        <h5 class="font-fraunces text-lg font-bold text-[#241f1a] mb-1 line-clamp-2">{{ destino.nome }}</h5>
+                        <p class="text-xs text-[#8b7f76] mb-3 flex items-center gap-1">
+                            <span>📌</span> {{ destino.localizacao }}
+                        </p>
+                        <p class="text-sm text-[#6a6058] leading-relaxed line-clamp-3">{{ destino.descricao|truncatechars:110 }}</p>
+                    </div>
+
+                    <!-- Footer com botões -->
+                    <div class="px-5 py-4 border-t border-[rgba(193,68,14,0.08)] bg-[#faf7f2] flex gap-3">
+                        <a href="{% url 'editar_destino' destino.id %}" 
+                           class="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-medium border-2 border-[rgba(30,26,20,0.2)] text-[#241f1a] hover:border-[#c1440e] hover:text-[#c1440e] hover:bg-[rgba(193,68,14,0.05)] transition-all duration-200 no-underline">
+                            ✏️ Editar
+                        </a>
+                        <a href="{% url 'apagar_destino' destino.id %}" 
+                           onclick="return confirm('Tens a certeza que queres apagar este destino?')"
+                           class="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-medium border-2 border-[rgba(193,68,14,0.25)] text-[#c1440e] hover:bg-[#c1440e] hover:text-white hover:border-[#c1440e] transition-all duration-200 no-underline">
+                            🗑 Apagar
+                        </a>
+
+                            <a href="{% url 'detalhe_destino' destino.id %}" class="btn btn-sm btn-dark">
+        Ver Detalhes
+    </a>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+
+    {% else %}
+        <!-- Estado vazio -->
+        <div class="bg-white border border-[rgba(193,68,14,0.1)] rounded-2xl py-16 px-8 text-center shadow-[0_2px_16px_rgba(30,26,20,0.06)] relative overflow-hidden">
+            <!-- Linha gradiente no fundo -->
+            <div class="absolute bottom-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#c1440e] via-[#b3561e] via-[#f5b342] to-[#3a5a35]"></div>
+            
+            <span class="text-5xl block mb-4 opacity-50">🗺️</span>
+            <h5 class="font-fraunces text-xl text-[#241f1a] mb-2">Ainda não publicaste nenhum destino</h5>
+            <p class="text-sm text-[#8b7f76] mb-6">Começa a partilhar os lugares mais bonitos de Moçambique com o mundo.</p>
+            <a href="{% url 'criar_destino' %}" 
+               class="inline-flex items-center gap-2 px-6 py-3 rounded-lg font-medium bg-gradient-to-r from-[#c1440e] to-[#b3561e] text-white shadow-lg shadow-[rgba(193,68,14,0.35)] hover:shadow-xl hover:shadow-[rgba(193,68,14,0.5)] hover:-translate-y-0.5 transition-all duration-200 no-underline">
+                📍 Publicar Primeiro Destino
+            </a>
+        </div>
+    {% endif %}
+
+</div>
+</div>
+{% endblock %}

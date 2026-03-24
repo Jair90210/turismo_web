@@ -1,0 +1,113 @@
+{% extends "utilizadores/base.html" %}
+
+{% block title %}{{ destino.nome }} — SITI{% endblock %}
+
+{% block content %}
+<div class="row">
+
+    <!-- FOTO E INFO DO DESTINO -->
+    <div class="col-md-8 mb-4">
+        <div class="card shadow-sm">
+
+            {% if destino.foto %}
+                <img src="{{ destino.foto.url }}" class="card-img-top"
+                     style="height: 350px; object-fit: cover;">
+            {% endif %}
+
+            <div class="card-body p-4">
+                <span class="badge bg-dark mb-2">{{ destino.get_categoria_display }}</span>
+                <h3>{{ destino.nome }}</h3>
+                <p class="text-muted">📌 {{ destino.localizacao }}</p>
+                <p>{{ destino.descricao }}</p>
+                <p class="text-muted small">
+                    Publicado por: {{ destino.operador.username }}
+                </p>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- RATING E FEEDBACK -->
+    <div class="col-md-4">
+
+        <!-- Média -->
+        <div class="card shadow-sm p-3 mb-4 text-center">
+            {% if media %}
+                <h1 class="display-4 fw-bold">{{ media }}</h1>
+                <p class="text-muted mb-0">de 5 — {{ total }} avaliação(ões)</p>
+            {% else %}
+                <p class="text-muted mb-0">Ainda sem avaliações</p>
+            {% endif %}
+        </div>
+
+        <!-- Formulário de feedback -->
+        {% if user.is_authenticated and user.perfil.tipo == 'turista' %}
+            {% if ja_avaliou %}
+                <div class="alert alert-success">
+                    ✅ Já enviaste a tua avaliação para este destino.
+                </div>
+            {% else %}
+                <div class="card shadow-sm p-3 mb-4">
+                    <h6 class="mb-3">✍️ Deixa a tua avaliação</h6>
+                    <form method="post">
+                        {% csrf_token %}
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">{{ form.rating.label }}</label>
+                            {% for radio in form.rating %}
+                                <div class="form-check">
+                                    {{ radio.tag }}
+                                    <label class="form-check-label">{{ radio.choice_label }}</label>
+                                </div>
+                            {% endfor %}
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">{{ form.comentario.label }}</label>
+                            {{ form.comentario }}
+                        </div>
+
+                        <button type="submit" class="btn btn-dark w-100">
+                            Enviar Avaliação
+                        </button>
+                    </form>
+                </div>
+            {% endif %}
+
+        {% elif not user.is_authenticated %}
+            <div class="card p-3 mb-4 text-center text-muted">
+                <p class="mb-2">Faz login para avaliar este destino.</p>
+                <a href="{% url 'login' %}" class="btn btn-dark btn-sm">Login</a>
+            </div>
+        {% endif %}
+
+    </div>
+
+    <!-- LISTA DE FEEDBACKS -->
+    <div class="col-12">
+        <h5 class="mb-3">💬 Avaliações ({{ total }})</h5>
+
+        {% if feedbacks %}
+            {% for feedback in feedbacks %}
+                <div class="card shadow-sm p-3 mb-3">
+                    <div class="d-flex justify-content-between">
+                        <strong>{{ feedback.turista.username }}</strong>
+                        <span>
+                            {% for i in "12345" %}
+                                {% if forloop.counter <= feedback.rating %}⭐{% endif %}
+                            {% endfor %}
+                        </span>
+                    </div>
+                    <p class="mb-0 mt-2">{{ feedback.comentario }}</p>
+                    <p class="text-muted small mt-1">{{ feedback.criado_em|date:"d/m/Y" }}</p>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="card p-4 text-center text-muted">
+                Ainda não há avaliações para este destino.
+            </div>
+        {% endif %}
+    </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,154 @@
+{% extends "utilizadores/base.html" %}
+{% block title %}Publicar Destino — SITI{% endblock %}
+
+{% block extra_head %}
+<!-- Tailwind CSS via CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- Fraunces e DM Sans do Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  @layer base {
+    :root {
+      --terra: #c1440e;
+      --ocre: #b3561e;
+      --escuro: #241f1a;
+      --pedra: #8b7f76;
+      --creme: #faf7f2;
+      --verde: #3a5a35;
+      --dourado: #f5b342;
+    }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      overflow: hidden;
+      height: 100vh;
+    }
+    .font-fraunces {
+      font-family: 'Fraunces', serif;
+    }
+  }
+  .bg-siti-gradient {
+    background: 
+      radial-gradient(ellipse at 15% 25%, rgba(193,68,14,0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 85% 75%, rgba(58,90,53,0.07) 0%, transparent 50%),
+      #faf7f2;
+  }
+  .bg-header-gradient {
+    background: linear-gradient(135deg, #241f1a 0%, #3a2818 100%);
+  }
+  
+  .page-container {
+    height: calc(100vh - 60px);
+    display: flex;
+    align-items: center;
+    padding: 1rem 0;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="page-container bg-siti-gradient">
+<div class="container mx-auto px-4 max-w-3xl">
+
+    <!-- Breadcrumb -->
+    <div class="flex items-center gap-2 text-xs text-[#8b7f76] mb-3">
+        <a href="{% url 'dashboard' %}" class="text-[#c1440e] hover:underline no-underline">Dashboard</a>
+        <span class="text-[rgba(138,127,114,0.5)]">›</span>
+        <a href="{% url 'meus_destinos' %}" class="text-[#c1440e] hover:underline no-underline">Os Meus Destinos</a>
+        <span class="text-[rgba(138,127,114,0.5)]">›</span>
+        <span class="text-[#c1440e]">Publicar Novo</span>
+    </div>
+
+    <!-- Card principal -->
+    <div class="bg-white border border-[rgba(193,68,14,0.12)] rounded-xl overflow-hidden shadow-[0_2px_20px_rgba(30,26,20,0.09)]">
+        
+        <!-- Header -->
+        <div class="bg-header-gradient p-4 md:p-5 relative overflow-hidden">
+            <svg class="absolute right-0 bottom-0 opacity-10 pointer-events-none" width="180" height="70" viewBox="0 0 180 70">
+                <polygon points="25,70 60,12 95,70" fill="white"/>
+                <polygon points="70,70 100,28 130,70" fill="white" opacity="0.55"/>
+                <polygon points="105,70 128,40 150,70" fill="white" opacity="0.35"/>
+                <polygon points="0,70 18,45 36,70" fill="white" opacity="0.25"/>
+            </svg>
+            
+            <div class="absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-[#c1440e] via-[#b3561e] via-[#f5b342] to-[#3a5a35]"></div>
+            
+            <p class="text-[0.6rem] text-white/50 tracking-[0.10em] uppercase mb-0.5 relative z-10">SITI Moçambique · Operador</p>
+            <h2 class="font-fraunces text-xl md:text-2xl font-bold text-white relative z-10">📍 Publicar Novo Destino</h2>
+        </div>
+
+        <!-- Form -->
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <div class="p-4 md:p-5">
+                <!-- Grid de 2 colunas -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    {% for field in form %}
+                        <div class="{% if field.field.widget.input_type == 'file' %}md:col-span-2{% endif %} mb-1">
+                            <label class="block text-[0.65rem] font-medium text-[#5a5248] tracking-wider uppercase mb-0.5" for="{{ field.id_for_label }}">
+                                {{ field.label }}
+                            </label>
+
+                            {% if field.field.widget.input_type == 'file' %}
+                                <div class="border-2 border-dashed border-[rgba(193,68,14,0.25)] rounded-lg p-2 text-center bg-[#faf7f2] hover:border-[#c1440e] transition-colors">
+                                    <span class="text-2xl block mb-1 opacity-50">🖼️</span>
+                                    <p class="text-xs text-[#8b7f76] mb-2">Fotografia do destino (JPG, PNG)</p>
+                                    {{ field }}
+                                </div>
+                            {% else %}
+                                {% if field.field.widget.input_type == 'select' %}
+                                    <select name="{{ field.name }}" id="{{ field.id_for_label }}" 
+                                            class="w-full bg-[#faf7f2] border border-[#ddd5c8] rounded-lg px-3 py-2 text-sm text-[#241f1a] focus:border-[#c1440e] focus:bg-white focus:ring-2 focus:ring-[rgba(193,68,14,0.1)] outline-none transition-all appearance-none" 
+                                            style="background-image: url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2212%22 height=%228%22 viewBox=%220 0 12 8%22><path d=%22M1 1l5 5 5-5%22 stroke=%22%238a7f72%22 stroke-width=%221.5%22 fill=%22none%22 stroke-linecap=%22round%22/></svg>'); background-repeat: no-repeat; background-position: right 0.75rem center; padding-right: 2rem;">
+                                        {% for value, text in field.field.choices %}
+                                            <option value="{{ value }}" {% if field.value == value %}selected{% endif %}>{{ text }}</option>
+                                        {% endfor %}
+                                    </select>
+                                {% elif field.field.widget.input_type == 'textarea' %}
+                                    <textarea name="{{ field.name }}" id="{{ field.id_for_label }}" rows="2" 
+                                              class="w-full bg-[#faf7f2] border border-[#ddd5c8] rounded-lg px-3 py-2 text-sm text-[#241f1a] focus:border-[#c1440e] focus:bg-white focus:ring-2 focus:ring-[rgba(193,68,14,0.1)] outline-none transition-all resize-y min-h-[70px]">{{ field.value|default:'' }}</textarea>
+                                {% else %}
+                                    <input type="{{ field.field.widget.input_type }}" 
+                                           name="{{ field.name }}" 
+                                           id="{{ field.id_for_label }}"
+                                           value="{{ field.value|default:'' }}"
+                                           class="w-full bg-[#faf7f2] border border-[#ddd5c8] rounded-lg px-3 py-2 text-sm text-[#241f1a] focus:border-[#c1440e] focus:bg-white focus:ring-2 focus:ring-[rgba(193,68,14,0.1)] outline-none transition-all">
+                                {% endif %}
+                            {% endif %}
+
+                            {% if field.errors %}
+                                <span class="text-xs text-[#c1440e] mt-0.5 block">{{ field.errors.0 }}</span>
+                            {% endif %}
+                            
+                            {% if field.help_text %}
+                                <ul class="mt-0.5 text-[0.6rem] text-[#a09888] list-none p-0">
+                                    <li>{{ field.help_text }}</li>
+                                </ul>
+                            {% endif %}
+                        </div>
+
+                        {% if forloop.counter == 2 %}
+                            <div class="md:col-span-2">
+                                <hr class="border-0 h-px bg-gradient-to-r from-[rgba(193,68,14,0.18)] via-[rgba(193,68,14,0.04)] to-transparent my-3">
+                            </div>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            </div>
+
+<!-- Footer com botões - VERSÃO MAIS PEQUENA -->
+<div class="px-4 md:px-5 py-3 bg-[#faf7f2] border-t border-[rgba(193,68,14,0.08)] flex gap-3 items-center justify-end">
+    <a href="{% url 'dashboard' %}" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-medium border border-[rgba(138,127,114,0.3)] text-[#8b7f76] hover:border-[#8b7f76] hover:text-[#241f1a] transition-all duration-200 no-underline">
+        Cancelar
+    </a>
+    <button type="submit" class="inline-flex items-center gap-1 px-4 py-1.5 rounded-lg text-xs font-medium bg-gradient-to-r from-[#c1440e] to-[#b3561e] text-white shadow-sm shadow-[rgba(193,68,14,0.35)] hover:shadow hover:shadow-[rgba(193,68,14,0.5)] hover:-translate-y-0.5 transition-all duration-200 no-underline cursor-pointer">
+        🌍 Publicar
+    </button>
+</div>
+
+        </form>
+    </div>
+
+</div>
+</div>
+{% endblock %}

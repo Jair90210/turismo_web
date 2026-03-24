@@ -1,0 +1,416 @@
+{% extends "utilizadores/base.html" %}
+{% block title %}Entrar — SITI Moçambique{% endblock %}
+{% block navbar %}{% endblock %}
+
+{% block extra_head %}
+<!-- Tailwind CSS via CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- Fraunces e DM Sans do Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  @layer base {
+    :root {
+      --terra: #c1440e;
+      --ocre: #b3561e;
+      --escuro: #241f1a;
+      --pedra: #8b7f76;
+      --creme: #faf7f2;
+      --verde: #3a5a35;
+      --dourado: #f5b342;
+    }
+    body {
+      font-family: 'DM Sans', sans-serif;
+    }
+    .font-fraunces {
+      font-family: 'Fraunces', serif;
+    }
+  }
+  /* Mantendo o SVG complexo mas aplicando Tailwind no layout */
+  .moz-page {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  
+  @media (max-width: 768px) {
+    .moz-page { grid-template-columns: 1fr; }
+  }
+</style>
+{% endblock %}
+
+{% block full_content %}
+<div class="moz-page">
+
+  <!-- ══ PAINEL ARTE ══ (mantido exatamente igual) -->
+  <div class="relative overflow-hidden bg-[#1a3a5c] flex flex-col justify-end p-6 md:p-12">
+    <svg class="absolute inset-0 w-full h-full" viewBox="0 0 600 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <!-- Céu -->
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%"   stop-color="#4a90c8"/>
+          <stop offset="45%"  stop-color="#6aadd8"/>
+          <stop offset="100%" stop-color="#a8cce0"/>
+        </linearGradient>
+        <!-- Terra vermelha -->
+        <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%"   stop-color="#c1440e"/>
+          <stop offset="100%" stop-color="#8b2a08"/>
+        </linearGradient>
+        <!-- Montanha granito -->
+        <linearGradient id="peak" x1="0" y1="0" x2="0.3" y2="1">
+          <stop offset="0%"   stop-color="#e8e0d0"/>
+          <stop offset="30%"  stop-color="#b0a898"/>
+          <stop offset="100%" stop-color="#6a6058"/>
+        </linearGradient>
+        <linearGradient id="peakShadow" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%"   stop-color="#4a4038" stop-opacity="0.7"/>
+          <stop offset="100%" stop-color="transparent"/>
+        </linearGradient>
+        <!-- Vegetação -->
+        <linearGradient id="veg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%"   stop-color="#4a8a35"/>
+          <stop offset="100%" stop-color="#2a5a20"/>
+        </linearGradient>
+        <!-- Colmo / capim -->
+        <linearGradient id="thatch" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%"   stop-color="#e8c870"/>
+          <stop offset="100%" stop-color="#b89040"/>
+        </linearGradient>
+        <!-- Adobe -->
+        <linearGradient id="adobe" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%"   stop-color="#b86030"/>
+          <stop offset="100%" stop-color="#8a3a18"/>
+        </linearGradient>
+        <!-- Nuvem filter -->
+        <filter id="cloudBlur">
+          <feGaussianBlur stdDeviation="3"/>
+        </filter>
+        <filter id="softBlur">
+          <feGaussianBlur stdDeviation="1.5"/>
+        </filter>
+      </defs>
+
+      <!-- ══════════ CÉU ══════════ -->
+      <rect width="600" height="900" fill="url(#sky)"/>
+
+      <!-- Nuvens cumulonimbus dramáticas (inspiradas na foto) -->
+      <!-- Nuvem principal grande centro-esquerda -->
+      <g opacity="0.95">
+        <!-- Base escura -->
+        <ellipse cx="220" cy="310" rx="160" ry="55" fill="#b8ccd8" filter="url(#softBlur)"/>
+        <!-- Corpo -->
+        <ellipse cx="200" cy="265" rx="130" ry="80" fill="#e8f0f8"/>
+        <ellipse cx="240" cy="250" rx="110" ry="90" fill="#f0f6fc"/>
+        <ellipse cx="180" cy="240" rx="90"  ry="75" fill="#f5f8fc"/>
+        <!-- Topos brilhantes -->
+        <ellipse cx="230" cy="200" rx="80"  ry="70" fill="#fff"/>
+        <ellipse cx="195" cy="185" rx="65"  ry="60" fill="#fff"/>
+        <ellipse cx="255" cy="175" rx="55"  ry="55" fill="#fafcff"/>
+        <ellipse cx="215" cy="155" rx="50"  ry="50" fill="#fff"/>
+        <ellipse cx="240" cy="135" rx="40"  ry="40" fill="#fff"/>
+        <!-- Sombra base -->
+        <ellipse cx="210" cy="315" rx="145" ry="30" fill="#8aa0b0" opacity="0.5" filter="url(#softBlur)"/>
+      </g>
+
+      <!-- Nuvem direita menor -->
+      <g opacity="0.88">
+        <ellipse cx="470" cy="220" rx="100" ry="40" fill="#c8d8e8" filter="url(#softBlur)"/>
+        <ellipse cx="455" cy="190" rx="80"  ry="60" fill="#eef4fa"/>
+        <ellipse cx="480" cy="178" rx="70"  ry="55" fill="#f5faff"/>
+        <ellipse cx="460" cy="158" rx="55"  ry="50" fill="#fff"/>
+        <ellipse cx="480" cy="140" rx="45"  ry="42" fill="#fff"/>
+        <ellipse cx="458" cy="125" rx="35"  ry="35" fill="#fafcff"/>
+        <ellipse cx="470" cy="225" rx="90"  ry="22" fill="#90aabf" opacity="0.45" filter="url(#softBlur)"/>
+      </g>
+
+      <!-- Nuvem esquerda fundo -->
+      <g opacity="0.65">
+        <ellipse cx="60"  cy="280" rx="75"  ry="35" fill="#d0e0ec"/>
+        <ellipse cx="50"  cy="255" rx="60"  ry="45" fill="#e8f0f8"/>
+        <ellipse cx="75"  cy="240" rx="55"  ry="42" fill="#f0f6fc"/>
+        <ellipse cx="55"  cy="225" rx="42"  ry="38" fill="#fafcff"/>
+      </g>
+
+      <!-- Nuvem direita fundo -->
+      <g opacity="0.60">
+        <ellipse cx="555" cy="300" rx="65"  ry="28" fill="#c8d8e8"/>
+        <ellipse cx="548" cy="278" rx="50"  ry="38" fill="#e8f0f8"/>
+        <ellipse cx="565" cy="265" rx="45"  ry="35" fill="#f5faff"/>
+      </g>
+
+      <!-- ══════════ VEGETAÇÃO DE FUNDO ══════════ -->
+      <!-- Linha de árvores/floresta no horizonte -->
+      <ellipse cx="80"  cy="500" rx="70"  ry="30" fill="#2a5a20" opacity="0.8"/>
+      <ellipse cx="150" cy="492" rx="60"  ry="28" fill="#3a6a28" opacity="0.85"/>
+      <ellipse cx="220" cy="496" rx="55"  ry="26" fill="#2a5a20" opacity="0.8"/>
+      <ellipse cx="120" cy="488" rx="45"  ry="22" fill="#4a7a30" opacity="0.75"/>
+      <!-- Direita -->
+      <ellipse cx="420" cy="504" rx="50"  ry="24" fill="#2a5a20" opacity="0.7"/>
+      <ellipse cx="480" cy="498" rx="45"  ry="22" fill="#3a6828" opacity="0.75"/>
+      <ellipse cx="540" cy="505" rx="40"  ry="20" fill="#2a5820" opacity="0.7"/>
+
+      <!-- ══════════ MONTE GRANÍTICO PONTIAGUDO ══════════ -->
+      <!-- Sombra -->
+      <ellipse cx="440" cy="530" rx="100" ry="20" fill="#2a1808" opacity="0.35" filter="url(#softBlur)"/>
+      <!-- Corpo principal -->
+      <polygon points="390,530 470,145 550,530" fill="url(#peak)"/>
+      <!-- Face sombra lateral direita -->
+      <polygon points="470,145 530,420 550,530" fill="#4a4038" opacity="0.55"/>
+      <!-- Fissuras na rocha -->
+      <line x1="470" y1="145" x2="450" y2="350" stroke="#8a8070" stroke-width="1.5" opacity="0.5"/>
+      <line x1="470" y1="145" x2="490" y2="320" stroke="#6a6058" stroke-width="1" opacity="0.4"/>
+      <line x1="430" y1="400" x2="445" y2="300" stroke="#9a9080" stroke-width="1" opacity="0.35"/>
+      <line x1="490" y1="380" x2="502" y2="280" stroke="#7a7068" stroke-width="1" opacity="0.35"/>
+      <!-- Topo destacado branco -->
+      <polygon points="468,148 476,148 480,170 460,170" fill="#f5f0e8" opacity="0.7"/>
+      <!-- Mato na base da montanha -->
+      <ellipse cx="410" cy="528" rx="35" ry="14" fill="#3a6a28" opacity="0.7"/>
+      <ellipse cx="525" cy="525" rx="30" ry="12" fill="#2a5820" opacity="0.65"/>
+
+      <!-- ══════════ TERRA VERMELHA ══════════ -->
+      <!-- Horizonte / vegetação média -->
+      <path d="M 0,520 Q 100,505 200,515 Q 300,525 400,510 Q 500,498 600,512 L 600,900 L 0,900 Z" fill="#3a7030"/>
+      <!-- Terra -->
+      <path d="M 0,570 Q 80,555 180,562 Q 280,570 380,555 Q 480,542 600,558 L 600,900 L 0,900 Z" fill="#c1440e"/>
+      <!-- Sombra/profundidade na terra -->
+      <path d="M 0,600 Q 150,588 300,595 Q 450,602 600,588 L 600,900 L 0,900 Z" fill="#a03810" opacity="0.6"/>
+
+      <!-- Erva e vegetação baixa -->
+      <ellipse cx="50"  cy="568" rx="45" ry="14" fill="#4a8030" opacity="0.85"/>
+      <ellipse cx="130" cy="563" rx="38" ry="12" fill="#5a9038" opacity="0.80"/>
+      <ellipse cx="200" cy="570" rx="30" ry="10" fill="#4a8030" opacity="0.75"/>
+      <ellipse cx="290" cy="558" rx="35" ry="11" fill="#3a7028" opacity="0.80"/>
+      <ellipse cx="360" cy="565" rx="28" ry="10" fill="#4a8030" opacity="0.75"/>
+
+      <!-- ══════════ PALMEIRAS PAPAIA ══════════ -->
+      <!-- Palmeira 1 — esquerda, alta -->
+      <g transform="translate(155, 330)">
+        <line x1="0" y1="0" x2="4" y2="240" stroke="#d4a060" stroke-width="6" stroke-linecap="round"/>
+        <line x1="0" y1="0" x2="3" y2="240" stroke="#b88040" stroke-width="3" stroke-linecap="round"/>
+        <!-- Folhas -->
+        <path d="M 2 10 Q -50 -20 -80 -60" stroke="#4a8a30" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M 2 10 Q -40 -40 -55 -80" stroke="#5a9a38" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <path d="M 2 10 Q -15 -55 -10 -90" stroke="#4a8a30" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M 2 10 Q 20 -60 30 -95" stroke="#5a9a38" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M 2 10 Q 45 -42 70 -65" stroke="#4a8a30" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <path d="M 2 10 Q 50 -20 85 -35" stroke="#5a9a38" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <!-- Frutos (mamão) -->
+        <ellipse cx="5" cy="30" rx="8" ry="12" fill="#c8a030" opacity="0.8"/>
+        <ellipse cx="-5" cy="45" rx="7" ry="10" fill="#d4a838" opacity="0.75"/>
+        <ellipse cx="12" cy="50" rx="6" ry="9" fill="#c8a030" opacity="0.7"/>
+      </g>
+
+      <!-- Palmeira 2 — ligeiramente inclinada -->
+      <g transform="translate(230, 350)">
+        <path d="M 0,0 Q 5,80 8,230" stroke="#c89848" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <!-- Folhas -->
+        <path d="M 1 8 Q -45 -15 -70 -50" stroke="#3a7a28" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <path d="M 1 8 Q -30 -35 -40 -72" stroke="#4a8a30" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M 1 8 Q 0 -50 5 -82" stroke="#3a7a28" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M 1 8 Q 30 -38 50 -68" stroke="#4a8a30" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M 1 8 Q 48 -18 72 -32" stroke="#3a7a28" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <ellipse cx="3" cy="28" rx="7" ry="10" fill="#b89030" opacity="0.75"/>
+        <ellipse cx="-4" cy="40" rx="6" ry="9" fill="#c89838" opacity="0.7"/>
+      </g>
+
+      <!-- Palmeira 3 — fina, fundo -->
+      <g transform="translate(310, 370)" opacity="0.75">
+        <line x1="0" y1="0" x2="2" y2="185" stroke="#c09040" stroke-width="4" stroke-linecap="round"/>
+        <path d="M 1 6 Q -38 -12 -58 -44" stroke="#3a7028" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M 1 6 Q -22 -32 -28 -62" stroke="#4a8030" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M 1 6 Q 5 -44 8 -72" stroke="#3a7028" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M 1 6 Q 28 -28 44 -54" stroke="#4a8030" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M 1 6 Q 42 -10 60 -24" stroke="#3a7028" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <ellipse cx="2" cy="22" rx="6" ry="9" fill="#b08828" opacity="0.7"/>
+      </g>
+
+      <!-- Palmeira 4 — direita média -->
+      <g transform="translate(360, 355)">
+        <path d="M 0,0 Q -3,70 -5,200" stroke="#d0a048" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="M -1 7 Q -46 -14 -72 -48" stroke="#4a8a30" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <path d="M -1 7 Q -32 -36 -42 -70" stroke="#5a9a38" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M -1 7 Q -2 -52 0 -85" stroke="#4a8a30" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M -1 7 Q 28 -40 48 -72" stroke="#5a9a38" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M -1 7 Q 50 -20 76 -34" stroke="#4a8a30" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <ellipse cx="-1" cy="28" rx="7" ry="11" fill="#c09830" opacity="0.8"/>
+        <ellipse cx="-8" cy="42" rx="6" ry="9" fill="#d0a838" opacity="0.72"/>
+      </g>
+
+      <!-- ══════════ CABANA PRINCIPAL (esquerda) ══════════ -->
+      <g transform="translate(50, 490)">
+        <!-- Sombra da cabana -->
+        <ellipse cx="130" cy="200" rx="125" ry="18" fill="#6a2a08" opacity="0.30" filter="url(#softBlur)"/>
+        <!-- Paredes adobe -->
+        <rect x="20" y="100" width="220" height="100" fill="url(#adobe)" rx="3"/>
+        <!-- Janela esquerda -->
+        <rect x="38" y="118" width="35" height="28" fill="#5a2010" rx="2"/>
+        <rect x="40" y="120" width="31" height="24" fill="#3a1408" rx="1" opacity="0.8"/>
+        <!-- Porta central -->
+        <rect x="98" y="128" width="44" height="72" fill="#4a1e0c" rx="3"/>
+        <rect x="100" y="130" width="40" height="68" fill="#3a1408" rx="2" opacity="0.7"/>
+        <!-- Janela direita -->
+        <rect x="170" y="118" width="35" height="28" fill="#5a2010" rx="2"/>
+        <rect x="172" y="120" width="31" height="24" fill="#3a1408" rx="1" opacity="0.8"/>
+        <!-- Tecto de colmo -->
+        <polygon points="-15,105 140,55 295,105" fill="url(#thatch)"/>
+        <!-- Sombra beira do tecto -->
+        <polygon points="-15,105 140,55 295,105 280,112 140,64 0,112" fill="#8a6020" opacity="0.45"/>
+        <!-- Detalhe textura colmo (linhas) -->
+        <g stroke="#a07828" stroke-width="1" opacity="0.5">
+          <line x1="30" y1="100" x2="140" y2="60"/>
+          <line x1="60" y1="100" x2="140" y2="62"/>
+          <line x1="90" y1="100" x2="140" y2="63"/>
+          <line x1="120" y1="99" x2="140" y2="63"/>
+          <line x1="150" y1="99" x2="140" y2="63"/>
+          <line x1="180" y1="100" x2="140" y2="62"/>
+          <line x1="210" y1="100" x2="140" y2="60"/>
+          <line x1="240" y1="100" x2="140" y2="58"/>
+          <line x1="265" y1="102" x2="140" y2="58"/>
+        </g>
+        <!-- Poste de sustentação visível -->
+        <rect x="18" y="100" width="8" height="102" fill="#7a3018" rx="2"/>
+        <rect x="234" y="100" width="8" height="102" fill="#7a3018" rx="2"/>
+      </g>
+
+      <!-- ══════════ CABANA PEQUENA (direita) ══════════ -->
+      <g transform="translate(440, 555)">
+        <!-- Adobe pequeno -->
+        <rect x="0" y="30" width="85" height="55" fill="#a04020" rx="2"/>
+        <rect x="30" y="42" width="22" height="43" fill="#6a2810" rx="2"/>
+        <!-- Tecto colmo pequeno -->
+        <polygon points="-8,34 42,5 90,34" fill="#d4b048"/>
+        <polygon points="-8,34 42,5 90,34 82,38 42,12 2,38" fill="#a07828" opacity="0.4"/>
+        <!-- Detalhe texturas -->
+        <g stroke="#907020" stroke-width="0.8" opacity="0.5">
+          <line x1="5" y1="32" x2="42" y2="8"/>
+          <line x1="20" y1="32" x2="42" y2="8"/>
+          <line x1="60" y1="32" x2="42" y2="8"/>
+          <line x1="75" y1="32" x2="42" y2="8"/>
+        </g>
+      </g>
+
+      <!-- ══════════ ESTRUTURA CENTRAL (varanda/palhota) ══════════ -->
+      <g transform="translate(265, 530)" opacity="0.85">
+        <!-- Postes -->
+        <line x1="10"  y1="0" x2="10"  y2="80" stroke="#8a5020" stroke-width="5" stroke-linecap="round"/>
+        <line x1="50"  y1="0" x2="50"  y2="80" stroke="#8a5020" stroke-width="5" stroke-linecap="round"/>
+        <line x1="90"  y1="0" x2="90"  y2="80" stroke="#8a5020" stroke-width="5" stroke-linecap="round"/>
+        <!-- Trave horizontal -->
+        <line x1="5" y1="5" x2="95" y2="5" stroke="#6a3810" stroke-width="4"/>
+        <line x1="5" y1="18" x2="95" y2="18" stroke="#7a4818" stroke-width="3" opacity="0.7"/>
+      </g>
+
+      <!-- ══════════ CAMINHO DE TERRA ══════════ -->
+      <path d="M 200,900 Q 230,750 255,640 Q 265,600 270,570" stroke="#a03810" stroke-width="22" fill="none" stroke-linecap="round" opacity="0.7"/>
+      <path d="M 200,900 Q 230,750 255,640 Q 265,600 270,570" stroke="#b84820" stroke-width="14" fill="none" stroke-linecap="round" opacity="0.5"/>
+
+      <!-- ══════════ DETALHES FINAIS ══════════ -->
+      <!-- Pássaro no céu -->
+      <path d="M 100,200 Q 108,194 116,200" stroke="#2a3a50" stroke-width="1.5" fill="none"/>
+      <path d="M 130,185 Q 137,179 144,185" stroke="#2a3a50" stroke-width="1.5" fill="none"/>
+      <!-- Reflexos de luz no céu -->
+      <ellipse cx="300" cy="80" rx="80" ry="25" fill="#fff" opacity="0.08"/>
+    </svg>
+
+    <!-- Overlay gradiente -->
+    <div class="absolute inset-0 bg-gradient-to-t from-[rgba(15,30,15,0.9)] via-[rgba(15,30,15,0.45)] to-transparent z-[2]"></div>
+
+    <!-- Conteúdo do painel esquerdo -->
+    <div class="relative z-10 text-white">
+      <p class="text-[0.7rem] tracking-[0.20em] uppercase text-[rgba(232,190,80,0.92)] mb-4 flex items-center gap-3 before:content-[''] before:block before:w-[30px] before:h-[1.5px] before:bg-[rgba(232,190,80,0.7)]">
+        Sistema de Informação Turística
+      </p>
+      <h1 class="font-fraunces text-[clamp(2.2rem,3.5vw,3.1rem)] font-bold text-[#f5f0e8] leading-[1.12] mb-5">
+        Descobre a<br>
+        <em class="not-italic text-[#e8b440]">alma</em> de<br>
+        Moçambique
+      </h1>
+      <p class="text-sm text-[rgba(245,240,232,0.58)] leading-relaxed max-w-[340px] mb-8">
+        Planeia rotas, explora destinos únicos e vive experiências inesquecíveis — da costa índica às montanhas do interior.
+      </p>
+      <div class="flex gap-2 flex-wrap">
+        <span class="text-xs px-3 py-1.5 rounded-full bg-[rgba(232,180,64,0.14)] border border-[rgba(232,180,64,0.35)] text-[rgba(245,220,150,0.85)] tracking-wide">🏔 Montes Namuli</span>
+        <span class="text-xs px-3 py-1.5 rounded-full bg-[rgba(232,180,64,0.14)] border border-[rgba(232,180,64,0.35)] text-[rgba(245,220,150,0.85)] tracking-wide">🛖 Aldeias</span>
+        <span class="text-xs px-3 py-1.5 rounded-full bg-[rgba(232,180,64,0.14)] border border-[rgba(232,180,64,0.35)] text-[rgba(245,220,150,0.85)] tracking-wide">🌴 Savana</span>
+        <span class="text-xs px-3 py-1.5 rounded-full bg-[rgba(232,180,64,0.14)] border border-[rgba(232,180,64,0.35)] text-[rgba(245,220,150,0.85)] tracking-wide">🦁 Safari</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ PAINEL DIREITO - FORMULÁRIO ══ (com Tailwind) -->
+  <div class="bg-[#faf7f0] flex items-center justify-center p-6 md:p-12 relative overflow-hidden before:content-[''] before:absolute before:top-0 before:left-0 before:right-0 before:h-1 before:bg-gradient-to-r before:from-[#c1440e] before:via-[#d4822a] before:via-[#e8b440] before:to-[#3a7a35] after:content-[''] after:absolute after:bottom-[-80px] after:right-[-80px] after:w-[300px] after:h-[300px] after:rounded-full after:bg-[radial-gradient(circle,rgba(193,68,14,0.07)_0%,transparent_70%)] after:pointer-events-none">
+    
+    <div class="w-full max-w-[360px] relative z-10">
+      
+      <!-- Brand -->
+      <div class="flex items-center gap-3 mb-8">
+        <div class="w-11 h-11 bg-gradient-to-r from-[#c1440e] to-[#e8b440] rounded-xl flex items-center justify-center text-xl shadow-lg shadow-[rgba(193,68,14,0.4)]">
+          ⛰
+        </div>
+        <div>
+          <div class="font-fraunces text-2xl font-bold text-[#1e1a14] leading-tight">SITI</div>
+          <div class="text-[0.68rem] text-[rgba(30,26,20,0.45)] tracking-[0.12em] uppercase">Moçambique</div>
+        </div>
+      </div>
+
+      <!-- Título -->
+      <h2 class="font-fraunces text-2xl md:text-3xl font-bold text-[#1e1a14] mb-1">Bem-vindo de volta</h2>
+      <p class="text-sm text-[#8a7f72] mb-6">Entra na tua conta para continuar a explorar</p>
+      
+      <!-- Divisor -->
+      <div class="w-9 h-[2.5px] bg-gradient-to-r from-[#c1440e] to-[#e8b440] rounded-full mb-6"></div>
+
+      <!-- Formulário - MESMA ESTRUTURA, VISUAL TAILWIND -->
+      <form method="post">
+        {% csrf_token %}
+
+        <!-- Campo Username -->
+        <div class="mb-5">
+          <label class="block text-xs font-medium text-[#5a5248] tracking-wider uppercase mb-2">{{ form.username.label }}</label>
+          <input type="text" 
+                 name="{{ form.username.name }}" 
+                 id="{{ form.username.id_for_label }}"
+                 value="{{ form.username.value|default:'' }}"
+                 placeholder="utilizador"
+                 class="w-full bg-white border-2 border-[#ddd5c8] rounded-lg px-4 py-3 text-[#1e1a14] placeholder-[#b0a898] focus:border-[#c1440e] focus:ring-4 focus:ring-[rgba(193,68,14,0.12)] outline-none transition-all">
+          {% if form.username.errors %}
+            <div class="text-sm text-[#c1440e] mt-1">{{ form.username.errors.0 }}</div>
+          {% endif %}
+        </div>
+
+        <!-- Campo Password -->
+        <div class="mb-5">
+          <label class="block text-xs font-medium text-[#5a5248] tracking-wider uppercase mb-2">{{ form.password.label }}</label>
+          <input type="password" 
+                 name="{{ form.password.name }}" 
+                 id="{{ form.password.id_for_label }}"
+                 placeholder="••••••••"
+                 class="w-full bg-white border-2 border-[#ddd5c8] rounded-lg px-4 py-3 text-[#1e1a14] placeholder-[#b0a898] focus:border-[#c1440e] focus:ring-4 focus:ring-[rgba(193,68,14,0.12)] outline-none transition-all">
+          {% if form.password.errors %}
+            <div class="text-sm text-[#c1440e] mt-1">{{ form.password.errors.0 }}</div>
+          {% endif %}
+        </div>
+
+        <!-- Erros não-campo -->
+        {% if form.non_field_errors %}
+          <div class="bg-[#fdf0ec] border border-[#f0c4b0] rounded-lg p-3 text-sm text-[#a03010] mb-4">
+            {{ form.non_field_errors.0 }}
+          </div>
+        {% endif %}
+
+        <!-- Botão Submit -->
+        <button type="submit" class="w-full py-3 rounded-lg font-medium bg-gradient-to-r from-[#c1440e] to-[#d4822a] text-white shadow-lg shadow-[rgba(193,68,14,0.4)] hover:shadow-xl hover:shadow-[rgba(193,68,14,0.55)] hover:-translate-y-0.5 transition-all duration-200">
+          Entrar
+        </button>
+      </form>
+
+      <!-- Link de registo - MESMO LINK -->
+      <p class="text-center mt-6 text-sm text-[#8a7f72]">
+        Não tens conta? <a href="{% url 'signup' %}" class="text-[#c1440e] font-medium hover:text-[#d4822a] hover:underline no-underline">Registar agora</a>
+      </p>
+
+    </div>
+  </div>
+
+</div>
+{% endblock %}
